@@ -1,0 +1,210 @@
+{
+  "date": "2026-10-31",
+  "binarySha256": "4b88bbef31e04ee4acb0a428db14da7664fe6e7f2d14102260df931ac6b29a7f",
+  "sourceFilesChangedFromOct25": [
+    "src/platform/qt/AudioDevice.cpp",
+    "src/platform/qt/AudioProcessorQt.cpp",
+    "src/platform/qt/AudioProcessorQt.h",
+    "src/platform/qt/OnlineWireless.cpp",
+    "src/platform/qt/OnlineWireless.h",
+    "src/platform/qt/RfuGameTest.cpp"
+  ],
+  "sourceFilesUnchanged": 2051,
+  "gameCoresUnchanged": true,
+  "sharedRfuCoreUnchanged": true,
+  "localAndOnlineCableDriversUnchanged": true,
+  "physicalComputersTestedByAgent": 1,
+  "precedingAudioPathMedianFps": 88.17,
+  "normalTarget": 60,
+  "fastForward": false,
+  "pacing": {
+    "fresh-offline": {
+      "completed": true,
+      "medianFps": 59.37,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "after-wireless-room": {
+      "completed": true,
+      "medianFps": 59.42,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    }
+  },
+  "gameAndModelMatrix": {
+    "gba-pokemon": {
+      "completed": true,
+      "medianFps": 59.36,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gba-mario-kart": {
+      "completed": true,
+      "medianFps": 59.36,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gb-original-clock": {
+      "completed": true,
+      "medianFps": 59.76,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gbc-original-clock": {
+      "completed": true,
+      "medianFps": 59.64,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    }
+  },
+  "coreChecksPassed": 20333,
+  "frontendSelfTests": {
+    "loading": {
+      "cancelQueuedSharedLoad": true,
+      "independentPrimaryReload": true,
+      "independentSecondary": true,
+      "passed": true,
+      "returnToShared": true,
+      "sharedReload": true,
+      "sharedStartup": true
+    },
+    "self": {
+      "error0": 0,
+      "error1": 0,
+      "menu": true,
+      "packets0": 244,
+      "packets1": 246,
+      "passed": true,
+      "stage0": 3,
+      "stage1": 3
+    },
+    "device": {
+      "adapterAvailableInShortcutsModel": true,
+      "adapterToggleAvailableOnline": true,
+      "cableExchangeResumesWithoutReset": true,
+      "cableMultiplayerExchange": true,
+      "cableTimingBarriersRunWithoutDebuggers": true,
+      "directHostDialog": true,
+      "hostIpCopy": true,
+      "hostIpDisplayed": true,
+      "hostIpRefreshPreservesSelection": true,
+      "hostWorksWithGameAlreadyLoaded": true,
+      "hotPlugPreservesCableGame": true,
+      "hotUnplugLeavesRoomAndRestoresCable": true,
+      "hotUnplugPreservesCoreRamSave": true,
+      "hotkeySaved": true,
+      "irq0": 128,
+      "leavingOnlineCablePreservesLocalCableGame": true,
+      "multi0": 0,
+      "onlineCableActivatesFromHostDialog": true,
+      "onlineStatus": "Offline",
+      "passed": true,
+      "programmableHotkeyInBothWindows": true,
+      "redundantMultiplayerItemsRemoved": true,
+      "sio0": 24655,
+      "stage": 9,
+      "status0_0": 3,
+      "status0_1": 337,
+      "status0_2": 2233,
+      "status0_3": 1896,
+      "wirelessExchange": true
+    },
+    "audio": {
+      "passed": true,
+      "scope": "Original diagnostic ROMs, normal audio synchronization, built-in online rooms, repeated CPU stalls",
+      "cases": [
+        {
+          "forcedPauses": 3,
+          "frames": 243,
+          "pauseMilliseconds": 800,
+          "audioRecoveries": 0,
+          "audioSilenceReads": 80,
+          "passed": true,
+          "onlineAtCompletion": true,
+          "device": "wireless"
+        },
+        {
+          "forcedPauses": 3,
+          "frames": 240,
+          "pauseMilliseconds": 800,
+          "audioRecoveries": 0,
+          "audioSilenceReads": 45,
+          "passed": true,
+          "onlineAtCompletion": true,
+          "device": "cable"
+        }
+      ]
+    }
+  },
+  "wirelessTrade": {
+    "separateNativeProcesses": true,
+    "normalAudio": true,
+    "delayPerDirectionMs": 2,
+    "periodicCoreSnapshots": false,
+    "proof": {
+      "FireRed": {
+        "before": {
+          "saveCounter": 254,
+          "species": [
+            290,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        "after": {
+          "saveCounter": 256,
+          "species": [
+            18,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      },
+      "LeafGreen": {
+        "before": {
+          "saveCounter": 652,
+          "species": [
+            95,
+            26,
+            18,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        "after": {
+          "saveCounter": 654,
+          "species": [
+            95,
+            26,
+            290,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      },
+      "passed": true
+    },
+    "bothExchangedPartiesWrittenToSave": true,
+    "postSaveReturnToUnionRoomVerified": false,
+    "finalScreens": "Both games still displayed the save/trade sequence when the private test stopped"
+  },
+  "menuTest": {
+    "targetViewingTradingBoard": true,
+    "trainerBusyMessageObserved": true,
+    "communicationErrorObserved": false,
+    "roomRemainedConnected": true
+  },
+  "reportedTwoPcTradeFailureFixed": false,
+  "fullNetworkMarioKartGameplayValidated": false,
+  "allGamesExhaustivelyTested": false
+}

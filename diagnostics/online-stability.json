@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-23",
+  "passed": true,
+  "transport": "Separate native Windows processes; TLS loopback through TCP delay tunnel",
+  "rootCause": "Qt audio sink idle after an underflow while the emulator waits for its full audio buffer to drain; adapter response already received.",
+  "oldBuildReproduced": true,
+  "oldBuildFrozenFrame": 3968,
+  "scope": "Online audio recovery only",
+  "cases": [
+    {
+      "device": "wireless",
+      "passed": true,
+      "normalAudioSynchronization": true,
+      "addedDelayEachDirectionMs": 2,
+      "extraStallEachDirectionMs": 150,
+      "stallIntervalSeconds": 5,
+      "cores": [
+        {
+          "game": "FireRed",
+          "completed": true,
+          "finalFrame": 18938,
+          "observedSeconds": 449.8749198913574,
+          "lastProgressFrame": 18903
+        },
+        {
+          "game": "LeafGreen",
+          "completed": true,
+          "finalFrame": 18941,
+          "observedSeconds": 467.9342806339264,
+          "lastProgressFrame": 18910
+        }
+      ],
+      "realTwoPcTest": false,
+      "bothRegisteredOffersVisible": true,
+      "registeredOffers": [
+        "Wurmple",
+        "Onix"
+      ]
+    },
+    {
+      "device": "cable",
+      "passed": true,
+      "normalAudioSynchronization": true,
+      "addedDelayEachDirectionMs": 1,
+      "extraStallEachDirectionMs": 0,
+      "stallIntervalSeconds": null,
+      "cores": [
+        {
+          "game": "FireRed",
+          "completed": true,
+          "finalFrame": 9024,
+          "observedSeconds": 450.6851496696472,
+          "lastProgressFrame": 9024
+        },
+        {
+          "game": "LeafGreen",
+          "completed": true,
+          "finalFrame": 9036,
+          "observedSeconds": 450.8287842273712,
+          "lastProgressFrame": 9014
+        }
+      ],
+      "realTwoPcTest": false,
+      "bothEnteredCableClub": true,
+      "serialWordsPerFrame": 9,
+      "consecutiveFrameIntervalsVerified": 3000
+    }
+  ],
+  "limits": [
+    "No real two-PC LAN/WAN validation",
+    "Cable latency still reduces speed",
+    "Complete cable trades and other commercial games not validated"
+  ]
+}

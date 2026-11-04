@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-25",
+  "passed": true,
+  "physicalComputersTested": 1,
+  "localCableCoreUnchanged": true,
+  "cableMaskedIrqRegression": {
+    "previousSequenceErrors": 1137,
+    "currentSequenceErrors": [
+      0,
+      0
+    ],
+    "passed": true
+  },
+  "wirelessTrade": {
+    "passed": true,
+    "games": [
+      "FireRed Rev 1",
+      "LeafGreen Rev 1"
+    ],
+    "separateNativeProcesses": true,
+    "normalAudioSynchronization": true,
+    "addedDelayPerDirectionMs": 2,
+    "processStartStaggerSeconds": 3,
+    "registeredOffersVisibleOnBoth": true,
+    "trade": "Wurmple for Pidgeot",
+    "bothSavesUpdated": true,
+    "bothSaveSectorChecksumsValid": true,
+    "allPartyChecksumsValid": true,
+    "exchangedSpeciesVerifiedInBothSaves": true,
+    "bothReturnedToUnionRoom": true,
+    "idleBoardMedianFps": {
+      "FireRed": 59.38,
+      "LeafGreen": 59.94
+    },
+    "physicalTwoPcTested": false,
+    "activeTransferSpeedCanDropWithLatency": true,
+    "validation": "Private copied saves, native screenshots and read-only save verification; commercial files excluded"
+  },
+  "unresolved": [
+    "Physical two-PC confirmation",
+    "Complete saved cable trades",
+    "Cable battle gameplay",
+    "Other commercial games"
+  ],
+  "cableGameEntry": {
+    "passed": true,
+    "games": [
+      "FireRed Rev 1",
+      "LeafGreen Rev 1"
+    ],
+    "separateNativeProcesses": true,
+    "bothEnteredCableClub": true,
+    "replayPaceFps": 80,
+    "addedNetworkDelayMs": 0,
+    "processStartStaggerSeconds": 3,
+    "fullSavedCableTradeValidated": false,
+    "physicalTwoPcTested": false
+  }
+}

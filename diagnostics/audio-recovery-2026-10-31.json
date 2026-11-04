@@ -1,0 +1,201 @@
+{
+  "date": "2026-10-31",
+  "build": "Qt audio recovery",
+  "executableSha256": "1b12211f2f38982d5f01ed223fb39ee49b0f303f081406c8a64d8a36f182639a",
+  "rfuChecksPassed": 20333,
+  "physicalPCsTested": 1,
+  "onlineFixed": false,
+  "audioFidelityExhaustivelyVerified": false,
+  "scope": "Windows Qt 6.7.3; normal speed and audio synchronization; private copied ROMs/saves; no commercial recordings distributed",
+  "framePacing": {
+    "gba-pokemon": {
+      "completed": true,
+      "medianFps": 60.18,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gba-mario-kart": {
+      "completed": true,
+      "medianFps": 59.57,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gb-original-clock": {
+      "completed": true,
+      "medianFps": 60.18,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gbc-original-clock": {
+      "completed": true,
+      "medianFps": 61.03,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    }
+  },
+  "freshOpenAndReset": {
+    "mario-kart-fresh-open": {
+      "exitCode": 0,
+      "medianFps": 59.12019462041069
+    },
+    "mario-kart-with-reset": {
+      "exitCode": 0,
+      "medianFps": 60.887698356036594
+    },
+    "firered-fresh-open": {
+      "exitCode": 0,
+      "medianFps": 61.02482953206662
+    }
+  },
+  "loopback": {
+    "upstream-gb-tone": {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 32,
+      "format": 65534,
+      "frames": 575520,
+      "silentFrames": 0,
+      "packets": 1199,
+      "discontinuities": 0,
+      "fileBytes": 4604228,
+      "quietMilliseconds": 0,
+      "longestQuietMilliseconds": 0,
+      "totalMilliseconds": 11989,
+      "rms": 0.17912978051310804
+    },
+    "upstream-mario-kart": {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 32,
+      "format": 65534,
+      "frames": 575520,
+      "silentFrames": 0,
+      "packets": 1199,
+      "discontinuities": 0,
+      "fileBytes": 4604228,
+      "quietMilliseconds": 0,
+      "longestQuietMilliseconds": 0,
+      "totalMilliseconds": 11989,
+      "rms": 0.15998649110550037
+    }
+  },
+  "loopbackMethod": "Default Windows render-endpoint WASAPI loopback, float32 stereo 48000 Hz, 12 seconds after startup. Quiet threshold RMS < 0.0001 in 1 ms bins. Continuous GB tone and solo Mario Kart title/music. No listening-based quality certification; this is not a complete race or all-device test.",
+  "frontendChecks": {
+    "loading": {
+      "cancelQueuedSharedLoad": true,
+      "independentPrimaryReload": true,
+      "independentSecondary": true,
+      "passed": true,
+      "returnToShared": true,
+      "sharedReload": true,
+      "sharedStartup": true
+    },
+    "self": {
+      "error0": 0,
+      "error1": 0,
+      "menu": true,
+      "packets0": 200,
+      "packets1": 201,
+      "passed": true,
+      "stage0": 3,
+      "stage1": 3
+    },
+    "device": {
+      "adapterAvailableInShortcutsModel": true,
+      "adapterToggleAvailableOnline": true,
+      "cableExchangeResumesWithoutReset": true,
+      "cableMultiplayerExchange": true,
+      "cableTimingBarriersRunWithoutDebuggers": true,
+      "directHostDialog": true,
+      "hostIpCopy": true,
+      "hostIpDisplayed": true,
+      "hostIpRefreshPreservesSelection": true,
+      "hostWorksWithGameAlreadyLoaded": true,
+      "hotPlugPreservesCableGame": true,
+      "hotUnplugLeavesRoomAndRestoresCable": true,
+      "hotUnplugPreservesCoreRamSave": true,
+      "hotkeySaved": true,
+      "irq0": 128,
+      "leavingOnlineCablePreservesLocalCableGame": true,
+      "multi0": 0,
+      "onlineCableActivatesFromHostDialog": true,
+      "onlineStatus": "Offline",
+      "passed": true,
+      "programmableHotkeyInBothWindows": true,
+      "redundantMultiplayerItemsRemoved": true,
+      "sio0": 24655,
+      "stage": 9,
+      "status0_0": 3,
+      "status0_1": 368,
+      "status0_2": 2369,
+      "status0_3": 2001,
+      "wirelessExchange": true
+    },
+    "audio": {
+      "passed": true,
+      "cases": [
+        {
+          "onlineAtCompletion": true,
+          "forcedPauses": 3,
+          "device": "wireless",
+          "passed": true,
+          "audioRecoveries": 0,
+          "frames": 241,
+          "audioSilenceReads": 30,
+          "pauseMilliseconds": 800
+        },
+        {
+          "onlineAtCompletion": true,
+          "forcedPauses": 3,
+          "device": "cable",
+          "passed": true,
+          "audioRecoveries": 0,
+          "frames": 241,
+          "audioSilenceReads": 34,
+          "pauseMilliseconds": 800
+        }
+      ],
+      "scope": "Original diagnostic ROMs, normal audio synchronization, built-in online rooms, repeated CPU stalls"
+    }
+  },
+  "wirelessFailureReproduction": {
+    "transport": "Two native Windows processes; 2ms added delay per TCP direction; normal audio; no external PC used",
+    "arrangement": "network host is RFU child/requester; remote guest is RFU parent/publisher",
+    "requesterMedianFps": 3.769,
+    "otherMedianFps": 59.961,
+    "roomRemainedConnected": true,
+    "interpretation": "Commands/replies continue while requester frames starve. Exact interrupt starvation mechanism is still under investigation; not a fix."
+  },
+  "afterRoomLifecycle": {
+    "fresh-offline": {
+      "completed": true,
+      "medianFps": 59.64,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "after-wireless-room": {
+      "completed": true,
+      "medianFps": 60.67,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    }
+  },
+  "marioKartRace": {
+    "rate": 48000,
+    "channels": 2,
+    "bits": 32,
+    "format": 65534,
+    "frames": 960000,
+    "silentFrames": 0,
+    "packets": 2000,
+    "discontinuities": 0,
+    "quietMilliseconds": 0,
+    "longestQuietMilliseconds": 0,
+    "totalMilliseconds": 19999,
+    "rms": 0.10512924956308103,
+    "fullReplayCompleted": true,
+    "fullReplayFrames": 4870,
+    "fullReplayElapsedMs": 80873,
+    "scope": "Actual solo Mario Kart Super Circuit race; default selections, acceleration input; 20 second Windows loopback capture during the race, not a complete race finish"
+  }
+}

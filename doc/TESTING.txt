@@ -1,0 +1,107 @@
+2026-11-01 - Private room UI cleanup
+==================================
+Executable SHA256: a5ca0923fdafd3ef3936a91d871c586fc98032fd830960cb8b5a9d28a3947e4d
+Evidence: diagnostics/private-room-ui-2026-11-01.json.
+
+Removed the Current/Legacy selector. Normal Host and Join always use the
+current engine. Shortened connection labels to Pokemon Wireless, GB Link Cable
+and GBC Link Cable. All five connection choices and their player limits remain.
+Legacy backend checks use an internal test API, with no room UI selector.
+
+PASS: final executable packet/GB/loading/self/device/audio suites. Device stage
+16 verifies the removed selector, concise labels, host IP/copy/refresh, room
+capacities, SDL controllers/settings, original local cable exchange and GB/GBC
+core/RAM/save/driver restoration. Shared C RFU suite: 20,333 checks.
+
+Source audit: OnlineWireless code before showDialog is byte-identical to the
+preceding build. All transport, serial timing, Pokemon and GB engines, local
+cable drivers, shared cores, audio and SDL are unchanged. The 216-file shared
+source audit passes. Only room UI, frontend test expectations and docs changed.
+
+The user separately reported smooth FireRed/LeafGreen and successful Mario
+Tennis and Tetris tests, with a minor visual activity mismatch in Pokemon.
+Those reports are user observations, not new automated gameplay qualification.
+Previous-build gameplay evidence and limits follow; it is not relabeled as a
+new gameplay test of this UI-only executable.
+
+----- Previous build gameplay qualification -----
+
+2026-11-01 - GB/GBC online and Pokemon online pacing
+===================================================
+Executable SHA256: 4f6682d0160ec289f1676d12cba3e8535581df747870b2ad26cf53944dafe437
+Windows x64 Release, MSVC 19.44, Qt 6.7.3, SDL2 2.32.10.
+Evidence: diagnostics/gb-gbc-online-2026-11-01.json and
+diagnostics/gb-online-source-audit-2026-11-01.json.
+
+Scope: separate native Windows processes on ONE physical PC, real TCP/TLS and
+guest proxies delaying each encrypted receive chunk by 6 ms per direction.
+These are not physical two-PC, Ally, Internet/WAN or perceptual audio tests.
+ROMs, saves, RAM, game screenshots, addresses and passphrases stay private.
+
+PASS on the final executable: Pokemon Red/Blue cross-version trade, one GB per
+process and only its own ROM/save. Red traded Mewtwo for Blue's Mew. Both saves
+have correct parties and main checksums. Received species, moves, OT IDs,
+experience, stat experience/DVs, level, OT names and nicknames match the sending
+save. Both returned to the trade menu, accepted input, then left the room with
+normal audio synchronization and a 60 FPS target restored. Two final-build
+saved-trade runs passed; the last run also cleared the completion text and
+verified the next trade menu. Serial transfers still incur per-byte RTT waits.
+
+PASS: Mario Tennis matching-ROM play reached a live Luigi/Mario court on both
+native endpoints. The unchanged local GB lockstep driver also reached that
+court as the offline baseline. Online full-state checks matched beyond 14,000
+frames, and verified Leave restored audio. Matching-ROM online uses TWO local
+GB cores from the player's own ROM and peer state/SRAM in memory. Only the
+player's verified own save is persisted. No foreign ROM file is requested.
+This gameplay run precedes the final GB serial/HALT and private harness fixes;
+the matching-ROM GB engine is unchanged between those runs.
+
+PASS on final executable: four-player Mario Kart Super Circuit race, full
+state agreement and coordinated exit at verified frame 12,240. All four resumed
+frame progression. Unplugging during the race produces the game's normal cable
+communication error. One concurrent stress run timed out waiting for inputs;
+an isolated repeat passed. Uninterrupted online reliability is not guaranteed.
+The existing GBA replica/legacy engines and local GBA cable files are unchanged.
+
+PASS: five-player FireRed/LeafGreen Rev 1 wireless room (3 FR / 2 LG), one GBA
+per PC, own ROM/save only. Player 4's Pidgeot and player 1's Wurmple were saved
+on the opposite sides with valid sector and Pokemon checksums. Other parties
+were unchanged. A separate FR/LG Direct Corner battle returned both games to
+the Colosseum with synchronized standby counters and zero sequence errors.
+Those gameplay tests use the same unchanged Pokemon pacing/radio implementation
+as the final package; later changes were GB serial and private test harnesses.
+The private battle fixture has one Pokemon per side; this does not qualify all
+wireless features, Emerald, every revision or six-Pokemon/multi battles.
+
+Pokemon pacing diagnostic: applied response latency fell from 93.17 ms to
+13.86 ms, with approximately 14 ms ingress in both cases. Round trips completed
+in the controlled interval increased from 292 to 733. This original diagnostic
+isolates extra audio-frame delay; these numbers are NOT game FPS or a guarantee
+of speed on another PC/network. Online-only pacing restores normal callbacks
+and synchronization on detach; shared solo/audio files are unchanged.
+
+PASS on final executable, twice: packet, GB cable, loading, self, device and
+audio suites. Device test stage 16 covers SDL virtual controller detection,
+button press/release, controller settings, Qt audio, programmable adapter key,
+original local cable before/after a paused peripheral swap, room limits,
+GB/GBC UI and core/RAM/save identity plus local driver restoration. Test-only
+guards avoid nested Windows SDL timers. No such filter runs in normal startup.
+GB hardware tests cover normal/fast serial shifters/IRQs and HALT wait return;
+the serial clock test checks two-CPU readiness, both completions and fixed epochs.
+Authentication/bounds: 14 native GB TLS/passphrase/session/clock rejection cases.
+Shared C RFU suite: 20,333 checks. Pokemon radio: 149 generated packets with
+FIFO/four-credit/own-ACK/mailbox/room-generation checks.
+
+Solo sampled frame progression: Pokemon 60.19, Mario Kart 58.33, GB 59.64 and
+GBC 59.23 FPS. All retained a 60 FPS target and audio synchronization. These
+are sampled pacing measurements under test load, not subjective audio results.
+216 protected files are byte-identical to the previous own-ROM package. The
+217th adds only a read-only fast-forward accessor. Shared GB/GBA cores, local
+drivers, Qt audio, SDL and existing GBA online engines have no source edits.
+
+LIMITS: physical two-PC/WAN testing remains necessary. Gen 2 trading/Time Capsule
+and all other GB/GBC titles are unqualified. Different-ROM serial mode uses
+normal in-game saves without rollback. Finish transfers/saving before leaving.
+All original ROM/save files were left untouched. A private Blue save taught
+Mew Fly to reach the counter normally; no game link state/ROM was patched.
+Historical October 31 evidence remains in diagnostics for comparison.

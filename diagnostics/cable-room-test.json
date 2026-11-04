@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "protocol": 3,
+  "device": "cable",
+  "tls": "TLSv1.3",
+  "checks": [
+    "Wrong passphrase fails host authentication",
+    "Wrong client proof rejected",
+    "Replayed proof rejected by fresh nonce",
+    "Host-proof reflection rejected",
+    "Proof for a different TLS certificate rejected",
+    "Oversized network frame rejected",
+    "Guest cannot start a cable transfer",
+    "Invalid cable mode rejected",
+    "Invalid cable clock rejected",
+    "Four authenticated players accepted; fifth rejected"
+  ]
+}

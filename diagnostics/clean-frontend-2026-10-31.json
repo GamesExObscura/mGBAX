@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "cycle": 0,
+      "mode": "loading",
+      "passed": true
+    },
+    {
+      "cycle": 0,
+      "mode": "self",
+      "passed": true
+    },
+    {
+      "cycle": 0,
+      "mode": "device",
+      "passed": true
+    },
+    {
+      "cycle": 1,
+      "mode": "loading",
+      "passed": true
+    },
+    {
+      "cycle": 1,
+      "mode": "self",
+      "passed": true
+    },
+    {
+      "cycle": 1,
+      "mode": "device",
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "mode": "loading",
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "mode": "self",
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "mode": "device",
+      "passed": true
+    }
+  ]
+}

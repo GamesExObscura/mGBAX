@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-18",
+  "platform": "Windows x64, Qt 6.7.3, MSVC 19.44",
+  "games": [
+    "Pokemon FireRed Rev 1",
+    "Pokemon LeafGreen Rev 1"
+  ],
+  "romAndSaveCopies": true,
+  "local": {
+    "separateNativeWindows": true,
+    "independentSavePaths": true,
+    "bothTrainersVisible": true,
+    "bothRegisteredOffersVisible": true,
+    "tradeSavedOnBothSides": true,
+    "bothReturnedToUnionRoom": true,
+    "testedInPrecedingBuild": true
+  },
+  "networkLoopback": {
+    "separateNativeProcesses": true,
+    "builtInHost": true,
+    "tls": true,
+    "bothTrainersVisible": true,
+    "bothRegisteredOffersVisible": true,
+    "tradeSavedOnBothSides": true,
+    "bothReturnedToUnionRoom": true,
+    "realInternetTested": false,
+    "startedInCableMode": true,
+    "wirelessAttachedAfterGameStartup": true,
+    "hostAttachFrame": 1485,
+    "guestAttachFrame": 1515,
+    "savedTradeRepeatedWithProtocol3": true
+  },
+  "roomCapacity": {
+    "maximumTotalPlayers": 5,
+    "sixthConnectionRejected": true,
+    "fivePlayerCommercialGameplayTested": false
+  },
+  "coreChecksPassed": 20333,
+  "battlesAndMysteryGiftTested": false,
+  "evidence": "Native game screenshots inspected privately; not included in distribution. See TESTING.txt.",
+  "onlineCable": {
+    "twoAndFourPlayerDiagnosticsPassed": true,
+    "normal8And32BitDiagnosticsPassed": true,
+    "fullCommercialTradeValidated": false,
+    "realInternetTested": false,
+    "negotiatedTwoPlayers": true,
+    "bothEnteredCableClubTradeRoom": true,
+    "timingBarriersExplicitlyVerified": true,
+    "clockGrantDriverValidated": true,
+    "serialWordsPerFrameInRoom": 9,
+    "newCableClubReplayCompleted": true
+  },
+  "protocol": 3,
+  "currentOnlineValidation": {
+    "date": "2026-10-25",
+    "passed": true,
+    "games": [
+      "FireRed Rev 1",
+      "LeafGreen Rev 1"
+    ],
+    "separateNativeProcesses": true,
+    "normalAudioSynchronization": true,
+    "addedDelayPerDirectionMs": 2,
+    "processStartStaggerSeconds": 3,
+    "registeredOffersVisibleOnBoth": true,
+    "trade": "Wurmple for Pidgeot",
+    "bothSavesUpdated": true,
+    "bothSaveSectorChecksumsValid": true,
+    "allPartyChecksumsValid": true,
+    "exchangedSpeciesVerifiedInBothSaves": true,
+    "bothReturnedToUnionRoom": true,
+    "idleBoardMedianFps": {
+      "FireRed": 59.38,
+      "LeafGreen": 59.94
+    },
+    "physicalTwoPcTested": false,
+    "activeTransferSpeedCanDropWithLatency": true,
+    "validation": "Private copied saves, native screenshots and read-only save verification; commercial files excluded"
+  },
+  "currentOnlineCableEntry": {
+    "date": "2026-10-25",
+    "passed": true,
+    "games": [
+      "FireRed Rev 1",
+      "LeafGreen Rev 1"
+    ],
+    "separateNativeProcesses": true,
+    "bothEnteredCableClub": true,
+    "replayPaceFps": 80,
+    "addedNetworkDelayMs": 0,
+    "processStartStaggerSeconds": 3,
+    "fullSavedCableTradeValidated": false,
+    "physicalTwoPcTested": false
+  }
+}

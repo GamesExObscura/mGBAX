@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-31",
+  "baseline": "Immediately preceding October 25 source",
+  "changedFiles": [
+    "src/platform/qt/AudioDevice.cpp",
+    "src/platform/qt/AudioProcessorQt.cpp",
+    "src/platform/qt/AudioProcessorQt.h",
+    "src/platform/qt/OnlineWireless.cpp",
+    "src/platform/qt/OnlineWireless.h",
+    "src/platform/qt/RfuGameTest.cpp"
+  ],
+  "unchangedFiles": 2051,
+  "localCableCoreUnchanged": true,
+  "onlineCableCoreUnchanged": true,
+  "sharedRfuCoreUnchanged": true,
+  "gbGbcCoresUnchanged": true,
+  "allGamesExhaustivelyTested": false,
+  "frontendAudioChanged": "Correct sample availability, underflow recovery and live core audio rates"
+}

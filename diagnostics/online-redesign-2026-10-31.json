@@ -1,0 +1,226 @@
+{
+  "date": "2026-10-31",
+  "build": "Online-Redesign",
+  "executableSha256": "6d46c422eb42bfaa61f6c771bbdccc941c00490b01c2c9a29c3342b7801b7b77",
+  "protocol": 4,
+  "runtimeAbi": "qt-replicated-link-20261031-2",
+  "maximumPCs": 2,
+  "qualification": "One physical PC; separate native Windows processes, real TCP/TLS, injected proxy delay. No physical two-PC/WAN claim.",
+  "wireless": {
+    "separateNativeProcesses": true,
+    "physicalPCs": 1,
+    "injectedDelayPerDirectionMs": 15,
+    "gracefulLeaveVerified": true,
+    "players": {
+      "FireRed": {
+        "onlineMedianFps": 60.16,
+        "afterLeaveMedianFps": 60.84,
+        "finalVerifiedFrame": 60840,
+        "inputDelayFrames": 5,
+        "cableCompletions": 0
+      },
+      "LeafGreen": {
+        "onlineMedianFps": 60.2,
+        "afterLeaveMedianFps": 58.83,
+        "finalVerifiedFrame": 60840,
+        "inputDelayFrames": 5,
+        "cableCompletions": 0
+      }
+    },
+    "savedTrade": true,
+    "bothRegisteredOffersSeen": true,
+    "returnedToUnionRoom": true,
+    "networkHostWasRFUChild": true
+  },
+  "cablePokemon": {
+    "separateNativeProcesses": true,
+    "physicalPCs": 1,
+    "injectedDelayPerDirectionMs": 15,
+    "gracefulLeaveVerified": true,
+    "players": {
+      "FireRed": {
+        "onlineMedianFps": 60.22,
+        "afterLeaveMedianFps": 59.95,
+        "finalVerifiedFrame": 35640,
+        "inputDelayFrames": 5,
+        "cableCompletions": 574028
+      },
+      "LeafGreen": {
+        "onlineMedianFps": 59.99,
+        "afterLeaveMedianFps": 60.92,
+        "finalVerifiedFrame": 35640,
+        "inputDelayFrames": 5,
+        "cableCompletions": 574028
+      }
+    },
+    "savedTrade": true,
+    "reachedTradeCenter": true,
+    "returnedToPartySelection": true
+  },
+  "marioKart": {
+    "separateNativeProcesses": true,
+    "physicalPCs": 1,
+    "injectedDelayPerDirectionMs": 25,
+    "gracefulLeaveVerified": true,
+    "players": {
+      "FireRed": {
+        "onlineMedianFps": 59.92,
+        "afterLeaveMedianFps": 60.91,
+        "finalVerifiedFrame": 36960,
+        "inputDelayFrames": 5,
+        "cableCompletions": 55650
+      },
+      "LeafGreen": {
+        "onlineMedianFps": 59.89,
+        "afterLeaveMedianFps": 60.93,
+        "finalVerifiedFrame": 36960,
+        "inputDelayFrames": 5,
+        "cableCompletions": 55650
+      }
+    },
+    "actualTwoPlayerRace": true,
+    "heldInputVerifiedInBothMachines": true,
+    "movementAndSteeringObserved": true,
+    "completeRaceFinishTested": false
+  },
+  "faultRecovery": {
+    "forcedPeerPauseMs": 2000,
+    "verifiedProgressAfterResume": true,
+    "forcedPeerExitDetected": true,
+    "soloFramesAfterExit": 1384
+  },
+  "frontendChecks": {
+    "loading": {
+      "cancelQueuedSharedLoad": true,
+      "independentPrimaryReload": true,
+      "independentSecondary": true,
+      "passed": true,
+      "returnToShared": true,
+      "sharedReload": true,
+      "sharedStartup": true
+    },
+    "self": {
+      "error0": 0,
+      "error1": 0,
+      "menu": true,
+      "packets0": 183,
+      "packets1": 183,
+      "passed": true,
+      "stage0": 3,
+      "stage1": 3
+    },
+    "device": {
+      "adapterAvailableInShortcutsModel": true,
+      "adapterToggleAvailableOnline": true,
+      "adapterToggleRemovedFromMenu": true,
+      "cableExchangeResumesWithoutReset": true,
+      "cableMultiplayerExchange": true,
+      "directHostDialog": true,
+      "hostIpCopy": true,
+      "hostIpDisplayed": true,
+      "hostIpRefreshPreservesSelection": true,
+      "hostWorksWithGameAlreadyLoaded": true,
+      "hotPlugPreservesCableGame": true,
+      "hotUnplugLeavesRoomAndRestoresCable": true,
+      "hotUnplugPreservesCoreRamSave": true,
+      "hotkeySaved": true,
+      "irq0": 128,
+      "leavingOnlineCablePreservesLocalCableGame": true,
+      "multi0": 0,
+      "onlineCableSelectedFromHostDialog": true,
+      "onlineIdentityResolvesWithoutLocalLookup": true,
+      "onlineStatus": "Offline",
+      "passed": true,
+      "programmableHotkeyInBothWindows": true,
+      "redundantMultiplayerItemsRemoved": true,
+      "replicaWaitsForOtherPc": true,
+      "sio0": 24591,
+      "stage": 9,
+      "status0_0": 3,
+      "status0_1": 316,
+      "status0_2": 2479,
+      "status0_3": 2163,
+      "wirelessExchange": true
+    },
+    "audio": {
+      "scope": "Original diagnostic ROMs, normal audio synchronization, built-in online rooms, repeated CPU stalls",
+      "passed": true,
+      "cases": [
+        {
+          "device": "wireless",
+          "audioSilenceReads": 12,
+          "audioRecoveries": 0,
+          "frames": 240,
+          "pauseMilliseconds": 800,
+          "onlineAtCompletion": true,
+          "passed": true,
+          "forcedPauses": 3
+        },
+        {
+          "device": "cable",
+          "audioSilenceReads": 33,
+          "audioRecoveries": 0,
+          "frames": 241,
+          "pauseMilliseconds": 800,
+          "onlineAtCompletion": true,
+          "passed": true,
+          "forcedPauses": 3
+        }
+      ]
+    }
+  },
+  "transportChecks": {
+    "passed": true,
+    "protocol": 4,
+    "tls": "TLSv1.3",
+    "checks": [
+      "Wrong passphrase fails host authentication",
+      "Incorrect client proof rejected",
+      "Proof replay rejected",
+      "Host proof reflection rejected",
+      "Different TLS certificate binding rejected",
+      "Old protocol rejected",
+      "Two seats accepted; third authenticated PC rejected",
+      "Legacy per-command relay rejected",
+      "Oversized frame rejected before payload allocation",
+      "Wrong session rejected",
+      "Invalid replicated input stops session without emulation"
+    ]
+  },
+  "soloMatrix": {
+    "gba-pokemon": {
+      "completed": true,
+      "medianFps": 59.62,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gba-mario-kart": {
+      "completed": true,
+      "medianFps": 58.17,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gb-original-clock": {
+      "completed": true,
+      "medianFps": 60.97,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gbc-original-clock": {
+      "completed": true,
+      "medianFps": 58.33,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    }
+  },
+  "originalRFUChecks": 20333,
+  "sharedEmulationAndAudioUntouched": true,
+  "identicalProtectedFiles": 206,
+  "limits": [
+    "Two PCs initially; previous 4/5-PC transport is superseded.",
+    "No completed Mario Kart race finish, physical two-PC or WAN qualification.",
+    "Other wireless games/features and all-game compatibility require validation.",
+    "Each endpoint needs enough CPU for two GBAs; slow peers still limit progress.",
+    "Solo matrix verifies pacing/synchronization, not perceptual audio fidelity. The preceding audio recovery remains unchanged."
+  ]
+}

@@ -1,0 +1,341 @@
+2026-11-01 - Private room UI cleanup
+- Remove the Current/Legacy selector. Host and Join use the current engine.
+- Shorten connection names to Pokemon Wireless, GB Link Cable and GBC Link Cable.
+- Preserve all five connection choices, player limits, IP/passphrase controls,
+  transport engines, timing, solo/local cable, audio and SDL behavior.
+
+2026-11-01 - Pokemon online pacing and GB/GBC online cable
+- Pokemon Wireless services radio traffic during its online frame wait. The
+  audio/video synchronization and frame callback are restored when leaving.
+  Four adapter air credits keep FIFO payloads without overwriting the SPI mailbox.
+- Add GB Link Cable and GBC Link Cable to the existing private-room dropdown.
+  Both use direct IP, port and passphrase, with two players loading their own
+  ROM/save. Matching ROMs use the unchanged local GB cable with buffered inputs;
+  different versions exchange serial data without a partner-ROM requirement.
+- Preserve original GB serial shifter/interrupts, normal/fast clock selection,
+  room clock arbitration, fresh-SB readiness, bounded queues and startup epochs.
+  A 512-cycle wait poll permits a HALTed GB to return to its thread handler.
+- Existing GBA replica/legacy engines, solo cores, local C drivers, audio and SDL
+  input are unchanged. One read-only accessor exposes fast-forward state.
+- Extend native GB hardware/protocol and frontend lifecycle tests. Test-only
+  timer guards defer nested Windows SDL timer messages; normal startup has no
+  test filter. All prior test commands and build features remain available.
+
+2026-10-31 - Pokemon packet wireless, one owned ROM/save per PC
+================================================================
+- Add a separate Pokemon Wireless connection with up to five participants,
+  direct IP/port and the existing certificate-bound TLS/passphrase handshake.
+- Run one GBA per PC. Cache radio discovery locally; exchange radio data and
+  acknowledgements instead of blocking on every SPI/status command.
+- Use the unchanged RFU command parser with an online-only radio medium.
+- Allocate child slots at the radio parent; check sender identities, radio
+  generations, payload bounds and frame/ack ordering.
+- Preserve unread data mailboxes; coalesce unsent non-waiting sends and idle
+  advertisements so slow exchanges or in-game saving cannot build a backlog.
+- Preserve waiting-send FIFOs in both directions, including two child sends
+  within one frame. Complete a send after its own acknowledgement; drain final
+  readable data before presenting a parent's graceful disconnect/reset.
+- Add an exact SHA256-guarded FireRed/LeafGreen USA/Europe Rev 1 compatibility
+  helper for the post-battle field barrier. It re-enters the local game's stock
+  RFU routine in volatile RAM; no ROM or save-file patch is applied. Unknown
+  ROM revisions and other games do not receive these compatibility writes.
+- Hide partner-ROM selection for this connection. Require the owned Pokemon
+  game to be loaded before connecting; preserve existing replicated/legacy
+  room options, SDL input, solo and local cable/RFU/audio paths.
+- See TESTING.txt for exact tests and physical-PC/WAN qualification limits.
+
+PREVIOUS MULTIPLAYER CANDIDATE
+=============================
+2026-10-31 - Four/five-player replicated rooms, protocol 5
+=========================================================
+- Cache cartridge-code metadata for nonblocking menu checks; bound/trace frontend
+  self-tests and record clean-start qualification limits.
+- Keep replicated inputs as the default. Extend snapshot exchange, relay fan-out,
+  per-player inputs, machine scheduling, verification and exit to four cable or
+  five RFU players. Host selects exact room size before preparation.
+- Reuse ROM data by hash while keeping each player's machine/save independent.
+  Browse can select multiple other-title ROMs for mixed-version groups.
+- Preserve original own-ROM device transport as optional Legacy mode, explicitly
+  labeled with its known latency limits. It is not the default or a latency fix.
+- Restore SDL2 controller input/Controllers settings with Qt audio unchanged.
+- Fix delayed joins, stale lobby generations, PSG phase reconstruction and
+  online identity lookup. Keep full state and save checks enabled.
+- Preserve shared cores, local cable/RFU and Qt audio files. No feature is removed.
+- Rebit research and exact validation/physical-PC limits are recorded in the
+  online design document, TESTING.txt and the new diagnostic summary.
+
+HISTORICAL DEVELOPMENT BUILDS (superseded)
+=========================================
+2026-10-31 - Connection startup and controller fix
+================================================
+- Start the snapshot-exchange deadline when game preparation begins, rather than
+  when the host opens a room. Reproduce the old failure with a 45-second join delay.
+- Reset readiness/probes/queued setup work after a guest leaves before preparation.
+- Restore captured PSG phase after sound-register reconstruction when initializing
+  online copies. Keep full state verification and the shared audio engine unchanged.
+- Log membership/readiness/probes/snapshot byte counts to identify startup stalls.
+- Restore SDL2 controller detection, button mapping and the Controllers settings page.
+  Bundle SDL2; keep Qt audio selected and its source unchanged.
+- Record the user's requirement: no feature removal/disablement without approval.
+- The prototype's partner-ROM requirement and reduced two-PC cap remain unresolved
+  regressions. Original four/five-player capacities and own-ROM-only workflow are
+  not restored by this patch. See README and TESTING for exact validation scope.
+
+2026-10-31 - Online redesign, protocol 4
+=======================================
+- Replace network serial-word/adapter-command waits with buffered frame inputs.
+  Each endpoint runs the linked pair locally using the existing cable/RFU drivers.
+- Initially support TWO PCs, cable or wireless, through direct IP/port/passphrase.
+  Matching different-ROM pairs are supported; no ROM is transferred.
+- Add Partner's ROM on this PC for different games and verify ROM/BIOS/runtime
+  compatibility. Retain each player's save path; shadow saves are memory-only.
+- Verify machine, save and link states every 120 frames. Persist verified local
+  saves, restore the verified checkpoint after a fault, and coordinate graceful leave.
+- Reserve online player/save identity before detaching the local list entry,
+  fixing player-ID error dialogs during online setup and operation.
+- Remove the redundant adapter menu toggle; retain the configurable shortcut.
+  The room Connection dropdown selects the online device.
+- Keep shared cores, local cable/RFU and Qt audio-recovery files unchanged.
+- See TESTING.txt. Network tests use separate native processes on one physical
+  PC with added delay; physical two-PC/WAN validation remains open.
+
+PRECEDING RELEASE HISTORY
+========================
+2026-10-31 - Qt audio recovery; online slowdown reproduced
+
+- Remove the preceding custom audio-buffer and sink-recovery changes.
+
+- Backport current upstream mGBA Qt audio delivery and document its provenance.
+
+- Preserve existing room-only bounded silence; leave all RFU/cable/CPU code intact.
+
+- Let the private replay tool test a fresh ROM open without an extra reset.
+
+- Capture actual Windows output as well as frame pacing; state the test limits.
+
+- Reproduce severe wireless slowdown with online host acting as RFU child.
+
+- Online performance/trading remains unresolved and needs a different design.
+
+
+
+SUPERSEDED BUILD (historical; reported solo audio regression)
+
+2026-10-31 - Audio pacing correction and trade diagnostics
+
+- Refill through Qt's const audio availability API and count its read-ahead data.
+
+- Use deferred Qt 6 underflow recovery without restarting the sink.
+
+- Update the resampler's source rate when a game changes audio resolution.
+
+- Add player count, request timing, command counts, radio/mailbox and error logs.
+
+- Extend only the private replay harness for GB/GBC clock checks and optional
+
+  periodic snapshots. No game/CPU/RFU/cable driver changes.
+
+- The reported physical two-PC wireless communication error remains unverified.
+
+
+
+2026-10-25 — Online connection test build
+
+=========================================
+
+- Correct the online cable's completion acknowledgement while a serial interrupt
+
+  is pending and IME is masked. Add an original delayed-consumption regression:
+
+  preceding driver produced 1,137 stale-word errors; updated driver produces zero.
+
+- Keep the online audio output alive across network gaps with silence capped at
+
+  one 20 ms block. Account for QIODevice's larger internal read-ahead requests.
+
+- Deliver ready wireless notifications directly after their command replies.
+
+- Apply bounded backpressure to wait-type RFU sends so a slower network peer can
+
+  consume the previous mailbox. Verify ordered delivery against the old data-loss
+
+  case, unchanged non-wait overwrite behavior and the receiver-stall deadline.
+
+- Add a bounded connection log with counters, sequence positions and failure
+
+  reasons. No passphrases, ROM/save data or packet payloads are logged.
+
+- Extend the private replay harness with pacing, serial snapshots and additional
+
+  scripted input. Preserve the local cable, RFU protocol and GB/GBC core files.
+
+- Keep real two-PC trade/connection failures open pending physical validation.
+
+
+
+2026-10-23 â€” Online audio freeze recovery
+
+========================================
+
+- Recover an idle Qt audio output after an online pause without restarting it
+
+  inside the audio callback. Apply this recovery only to active online sessions.
+
+- Preserve the previous offline audio branch. Leave local cable, wireless
+
+  protocol, network transport and emulation core implementations unchanged.
+
+- Reproduce the old freeze with synchronized audio and adapter replies already
+
+  received; validate FireRed/LeafGreen registration boards and extended room
+
+  sessions in separate processes with injected network delay.
+
+- Add a repeatable audio recovery self-test for cable and wireless rooms using
+
+  original diagnostic ROMs and three 800 ms pauses per case.
+
+- Real two-PC testing remains necessary. Cable speed still depends on latency;
+
+  this release addresses the reproduced freeze, not full-speed WAN cable play.
+
+
+
+2026-10-18 â€” LAN performance and multiplayer UI cleanup
+
+====================================================
+
+- Show active host IPv4 addresses with Copy and Refresh in Private Online Room.
+
+  Explain LAN/public-IP reachability without an external address service.
+
+- Remove Load Game for This Window; use File > Load ROM with separate games on.
+
+- Remove Configure Adapter Hotkey; use the normal Shortcuts settings. Keep the
+
+  saved adapter binding synchronized across existing multiplayer windows.
+
+- Replace online cable millisecond waits with timestamped host events and idle
+
+  clock checkpoints. Park guests between events to preserve serial alignment.
+
+- Flush small TLS packets promptly and enable TCP_NODELAY after connection.
+
+- Require protocol 3 for all online participants. Keep local cable code intact.
+
+- Revalidate native attachment/UI, cable modes, FireRed/LeafGreen Cable Club and
+
+  passphrase authentication. Record synthetic delayed-network performance.
+
+
+
+2026-10-18 â€” Direct IP cable rooms and live wireless attachment
+
+=============================================================
+
+- Remove invitation requirements. Use direct host IP, TCP port and passphrase.
+
+- Start in local cable mode. Host/Join selects the room's device automatically;
+
+  opening the dialog does not change it. Cable rooms allow four players; RFU five.
+
+- Add a separate optional GBA network cable driver for multiplayer and normal
+
+  8/32-bit transfers. Keep the existing local cable implementation unchanged.
+
+- Permit live RFU attachment/removal without reloading ROM, RAM or save context.
+
+  Add Configure Adapter Hotkey, saved per-window shortcut (Ctrl+Shift+W default).
+
+- Allow rooms to connect with one GBA game already running, including launches
+
+  through frontends. Leave restores the corresponding local device.
+
+- Replace invitation certificate pins with fresh mutually authenticated passphrase
+
+  proofs bound to the live TLS certificate. The passphrase is not transmitted.
+
+- Verify native UI transitions, local cable after wireless switching, 2/4-player
+
+  online cable slots, normal 8/32-bit transfers, RFU authentication and capacity.
+
+- Use the normal wrapping scheduler clock for online cable timing in builds
+
+  with debuggers disabled. Test active barriers explicitly; validate FireRed
+
+  and LeafGreen negotiating a connection and entering the Cable Club trade room.
+
+- Validate saved FireRed/LeafGreen Union Room trading with wireless attached after
+
+  game startup. Real WAN/two-PC and broad cable game compatibility remain unverified.
+
+
+
+2026-10-17 â€” Separate games, Union Room trading and private host/IP rooms
+
+======================================================================
+
+- Auto-select independent game/save loading for PokÃ©mon; add per-window loading
+
+  and a manual toggle. Keep shared-ROM startup for other games.
+
+- Complete the external-clock SI/SO handshake used during Union Room trades.
+
+  Verify discovery, registered offers and a saved FireRed/LeafGreen trade in
+
+  separate desktop windows, using copies of local ROM/save files.
+
+- Add built-in direct host/IP RFU rooms, capped at five total participants:
+
+  host plus four guests. No public directory, account or external service.
+
+- TLS encryption, pinned host certificates, passphrases, bounded queues/packets
+
+  and input rejection. Windows CNG creates the host identity in memory.
+
+- Keep power-off adapter attachment: close games before changing modes/rooms.
+
+- Verify separate-process discovery, registered offers and a complete saved
+
+  trade on encrypted loopback, five-member admission and sixth-member rejection.
+
+  Real WAN testing remains open.
+
+- Pass 20,333 RFU checks, including asynchronous command and notification tests.
+
+
+
+2026-10-17 â€” LeafGreen adapter detection
+
+======================================
+
+- Fix the Nintendo SDK's external-to-internal SPI clock switch while START is
+
+  already asserted. Previously the transfer waited indefinitely for an external
+
+  notification and adapter identification timed out.
+
+- Ignore dummy initialization words until the first Nintendo identification
+
+  word, preserving the expected initial zero response.
+
+- Add a hardware-register regression for the real SDK startup sequence and an
+
+  optional headless reproduction helper for local game/save copies.
+
+- Reproduce LeafGreen Rev 1's Union Club adapter error with the old core; verify
+
+  entry and movement inside the Union Room with the corrected core.
+
+- Pass 20,159 RFU checks, original ARM diagnostics, and the two-window Qt test.
+
+
+
+2026-10-14 â€” Initial experimental build
+
+======================================
+
+- Local RFU driver, shared radio medium, automatic wireless selection, desktop
+
+  multiplayer integration, protocol tests, and original ARM diagnostic ROMs.
+

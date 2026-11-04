@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-18",
+  "passed": true,
+  "game": "Original cable diagnostic ROM",
+  "transport": "Two native processes; TLS through loopback TCP delay tunnel",
+  "addedRoundTripDelayMs": 4,
+  "previousBuildFps": 4.569668954005119,
+  "updatedBuildFps": 60.00463521523708,
+  "previousMeasuredSeconds": 24.947102546691895,
+  "updatedMeasuredSeconds": 4.249671697616577,
+  "measurement": "Slope of frame counters at progress-file timestamps while scripted frames are active; post-script hold excluded",
+  "limits": "Sparse diagnostic traffic. Not a commercial-game or real two-PC performance guarantee."
+}

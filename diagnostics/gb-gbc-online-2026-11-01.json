@@ -1,0 +1,382 @@
+{
+  "date": "2026-11-01",
+  "buildSha256": "4f6682d0160ec289f1676d12cba3e8535581df747870b2ad26cf53944dafe437",
+  "scope": "Separate native Windows processes, real TCP/TLS, one physical PC. Delayed guest proxies: 6 ms per encrypted receive chunk in each direction.",
+  "physicalTwoPcAndWanQualified": false,
+  "gbCrossVersion": {
+    "exactBuild": true,
+    "roms": [
+      "Pokemon Red USA/Europe",
+      "Pokemon Blue USA/Europe SGB Enhanced"
+    ],
+    "emulatedConsolesPerPc": 1,
+    "trade": {
+      "passed": true,
+      "delayEachDirectionMs": 6,
+      "results": [
+        {
+          "player": 0,
+          "savedParty": [
+            21,
+            154,
+            28,
+            66,
+            180,
+            21
+          ],
+          "mainChecksumValid": true,
+          "saveSha256": "f2284d9bcfc3849b438753fe221ca4cd8bf824cf355070c21f00000fdebd5833"
+        },
+        {
+          "player": 1,
+          "savedParty": [
+            131
+          ],
+          "mainChecksumValid": true,
+          "saveSha256": "683e4db4f7980b8dbd0e6d8b94a5c8108d7bcc8cf46ec4fe27ebf542f4e13058"
+        }
+      ]
+    },
+    "payload": {
+      "passed": true,
+      "results": [
+        {
+          "player": 0,
+          "checks": {
+            "species": true,
+            "moves": true,
+            "trainerId": true,
+            "experience": true,
+            "statExperienceAndDvs": true,
+            "level": true,
+            "otName": true,
+            "nickname": true
+          }
+        },
+        {
+          "player": 1,
+          "checks": {
+            "species": true,
+            "moves": true,
+            "trainerId": true,
+            "experience": true,
+            "statExperienceAndDvs": true,
+            "level": true,
+            "otName": true,
+            "nickname": true
+          }
+        }
+      ]
+    },
+    "returnedToTradeMenu": true,
+    "postTradeInputAccepted": true,
+    "normalAudioAndFrameCallbackRestored": true
+  },
+  "marioKart": {
+    "exactBuild": true,
+    "players": 4,
+    "verifiedExitFrame": 12240,
+    "raceReached": true,
+    "allOfflineAfterCoordinatedExit": true,
+    "concurrentStressInputTimeoutObserved": true
+  },
+  "tennis": {
+    "buildSha256": "890cfc6c2e83152114041f63947fbd6864e1589f17db5dc2c0f4720751622c7a",
+    "matchingRom": true,
+    "emulatedConsolesPerPc": 2,
+    "liveCourt": true,
+    "minVerifiedFrames": 15600,
+    "audioRestored": true
+  },
+  "pokemonWireless": {
+    "buildSha256": "85c1a9ae6255534761983bd92e9fdca6cdc830a6a0721ff6b500647a3bd2d9b7",
+    "players": 5,
+    "trade": {
+      "passed": true,
+      "players": [
+        {
+          "saveCounter": 256,
+          "species": [
+            18,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        {
+          "saveCounter": 255,
+          "species": [
+            290,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        {
+          "saveCounter": 255,
+          "species": [
+            290,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        {
+          "saveCounter": 654,
+          "species": [
+            95,
+            26,
+            290,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        {
+          "saveCounter": 653,
+          "species": [
+            95,
+            26,
+            18,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      ]
+    },
+    "battleReturnedBothGames": true,
+    "sequenceErrors": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "pacingDiagnostic": {
+      "originalMeanAppliedMs": 93.1679,
+      "pacedMeanAppliedMs": 13.8553,
+      "transportIngressApproximatelyMs": 14,
+      "originalRoundTrips": 292,
+      "pacedRoundTrips": 733,
+      "scope": "Controlled original diagnostic workload, not commercial-game FPS"
+    }
+  },
+  "solo": {
+    "gba-pokemon": {
+      "completed": true,
+      "medianFps": 60.19,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gba-mario-kart": {
+      "completed": true,
+      "medianFps": 58.33,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gb-original-clock": {
+      "completed": true,
+      "medianFps": 59.64,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    },
+    "gbc-original-clock": {
+      "completed": true,
+      "medianFps": 59.23,
+      "normalTargetAllSamples": true,
+      "audioSynchronizationAllSamples": true
+    }
+  },
+  "selfTests": {
+    "pokemon-radio": {
+      "acknowledgedFinalPacketRemainsReadable": true,
+      "adapterAcknowledgesBeforeGbaReadsMailbox": true,
+      "allGeneratedPacketsValid": true,
+      "busyGameNeverReceivesAssist": true,
+      "childWaitingSendsCannotOverwriteEachOther": true,
+      "departedChildReleasesSlot": true,
+      "discoveryUsesCachedAdvertisements": true,
+      "everyChildReceivesParentPayload": true,
+      "fieldBarrierAssistRequiresSameEpoch": true,
+      "fivePlayersConnected": true,
+      "fourChildPayloadsReachParent": true,
+      "futureBarrierNeverFabricated": true,
+      "idleAdapterKeepsOnlyLatestAdvertisement": true,
+      "idleLeaveRejoinDisconnectsOldRadio": true,
+      "ids": [
+        4105,
+        4106,
+        4107,
+        4108,
+        4109
+      ],
+      "invalidRecipientRejected": true,
+      "joinRequiresParentAcceptance": true,
+      "linkLossFollowsMailboxDrain": true,
+      "negativeSequenceRejected": true,
+      "networkAcknowledgesBeforeGbaPoll": true,
+      "oversizedPayloadRejected": true,
+      "packets": 149,
+      "parentAssignsFourDistinctSlots": true,
+      "parentDisconnectPreservesAcknowledgedMailbox": true,
+      "parentUnreadRepliesPreserveEveryChildSequence": true,
+      "parentWaitsForRadioAcknowledgements": true,
+      "passed": true,
+      "queuedPayloadsKeepOrder": true,
+      "radiosRemainHealthy": true,
+      "rejoinedRadioCanRestartSequence": true,
+      "replacementCompletesNewHandshake": true,
+      "romHashGuardRejectsSpoofedCrc": true,
+      "statusAndEmptyReceiveNeedNoNetworkTrips": true,
+      "unrecognizedRomNeverReceivesAssist": true,
+      "waitingSendCompletesAfterItsOwnAcknowledgements": true,
+      "waitingSendDoesNotUseOlderAcknowledgement": true
+    },
+    "gb-cable": {
+      "bothHardwareCompletionsRequired": true,
+      "cgbHaltCreditWaitReturnsToThread": true,
+      "clockEpochDoesNotAccumulateAckLateness": true,
+      "clockWaitsForBothCpus": true,
+      "competingClockDoesNotCreateSecondByte": true,
+      "duplicateReadyRejected": true,
+      "duplicateStartRejected": true,
+      "existingCgbFastShifterAndIrq": true,
+      "existingGbShifterAndIrq": true,
+      "firstClockMasterLatchesPartnerByte": true,
+      "gbHaltCreditWaitReturnsToThread": true,
+      "independentSbRegisters": true,
+      "invalidClockRejected": true,
+      "negativeSequenceRejected": true,
+      "nextByteKeepsFreshDataAndCgbClock": true,
+      "nextStartWaitsForPreviousPeer": true,
+      "oneReadyCannotLatchByte": true,
+      "oversizeByteRejected": true,
+      "packets": 8,
+      "passed": true,
+      "staleAcknowledgementRejected": true
+    },
+    "wireless-loading": {
+      "cancelQueuedSharedLoad": true,
+      "independentPrimaryReload": true,
+      "independentSecondary": true,
+      "passed": true,
+      "returnToShared": true,
+      "sharedReload": true,
+      "sharedStartup": true
+    },
+    "wireless-self": {
+      "error0": 0,
+      "error1": 0,
+      "menu": true,
+      "packets0": 210,
+      "packets1": 210,
+      "passed": true,
+      "stage0": 3,
+      "stage1": 3
+    },
+    "wireless-device": {
+      "adapterAvailableInShortcutsModel": true,
+      "adapterToggleAvailableOnline": true,
+      "adapterToggleRemovedFromMenu": true,
+      "cableExchangeResumesWithoutReset": true,
+      "cableMultiplayerExchange": true,
+      "cableRoomAllowsFour": true,
+      "controllerButtonPressMapped": true,
+      "controllerButtonReleaseMapped": true,
+      "controllersSettingsPageAvailable": true,
+      "directHostDialog": true,
+      "gbLeaveRestoresOriginalLocalDriverAndFrameCallback": true,
+      "gbLoadedPlatform": 1,
+      "gbOnlinePreservesCoreRamSaveIdentity": true,
+      "gbRoomAvailableWithGbLoaded": true,
+      "gbRoomTwoOwnGames": true,
+      "gbUiFixtureCreated": true,
+      "gbcRoomAlsoTwoOwnGames": true,
+      "hostIpCopy": true,
+      "hostIpDisplayed": true,
+      "hostIpRefreshPreservesSelection": true,
+      "hostWorksWithGameAlreadyLoaded": true,
+      "hotPlugPreservesCableGame": true,
+      "hotUnplugLeavesRoomAndRestoresCable": true,
+      "hotUnplugPreservesCoreRamSave": true,
+      "hotkeySaved": true,
+      "leavingOnlineCablePreservesLocalCableGame": true,
+      "onlineCableSelectedFromHostDialog": true,
+      "onlineIdentityResolvesWithoutLocalLookup": true,
+      "onlineStatus": "Offline",
+      "passed": true,
+      "pokemonCapacityFive": true,
+      "pokemonDoesNotRequestPartnerRom": true,
+      "pokemonRejectsOtherGamesWithoutChangingThem": true,
+      "programmableHotkeyInBothWindows": true,
+      "qtAudioStillSelected": true,
+      "redundantMultiplayerItemsRemoved": true,
+      "replicaWaitsForOtherPc": true,
+      "replicatedCableCapacityFour": true,
+      "replicatedModeIsDefault": true,
+      "replicatedWirelessCapacityFive": true,
+      "sdlControllerBackendAvailable": true,
+      "stage": 16,
+      "standardCableCapacityFour": true,
+      "standardDoesNotRequestPartnerRom": true,
+      "standardLeavePreservesGame": true,
+      "standardModeRestored": true,
+      "standardWirelessCapacityFive": true,
+      "virtualControllerDetected": true,
+      "wirelessExchange": true,
+      "wirelessRoomAllowsFive": true
+    },
+    "wireless-audio": {
+      "scope": "Original diagnostic ROMs, normal audio synchronization, built-in online rooms, repeated CPU stalls",
+      "cases": [
+        {
+          "pauseMilliseconds": 800,
+          "onlineAtCompletion": true,
+          "passed": true,
+          "device": "wireless",
+          "frames": 241,
+          "audioSilenceReads": 29,
+          "forcedPauses": 3,
+          "audioRecoveries": 0
+        },
+        {
+          "pauseMilliseconds": 800,
+          "onlineAtCompletion": true,
+          "passed": true,
+          "device": "cable",
+          "frames": 241,
+          "audioSilenceReads": 29,
+          "forcedPauses": 3,
+          "audioRecoveries": 0
+        }
+      ],
+      "passed": true
+    }
+  },
+  "sourceAudit": "gb-online-source-audit-2026-11-01.json",
+  "limits": [
+    "Serial cross-version GB transfers depend on per-byte network round trips; no rollback.",
+    "Two-PC, ROG Ally, WAN, Gen 2 and every GB/GBC title are not qualified.",
+    "One concurrent Mario stress run timed out awaiting inputs; isolated final-build race and coordinated exit passed.",
+    "Solo sampled pacing and audio liveness do not establish subjective sound quality."
+  ],
+  "privateFixtures": [
+    "Blue counter save was prepared by teaching Mew Fly in a private save copy for normal in-game travel; original files untouched.",
+    "GBA battle fixture uses one party Pokemon per side for bounded battle validation."
+  ]
+}

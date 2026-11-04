@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-25",
+  "protocol": 3,
+  "passed": true,
+  "transport": "Separate native Windows processes, TLS loopback",
+  "physicalComputersTested": 1,
+  "cases": [
+    {
+      "mode": "multiplayer",
+      "players": 4,
+      "passed": true,
+      "cores": [
+        {
+          "id": 0,
+          "validTransfers": 304,
+          "observedMaskOrBits": 15
+        },
+        {
+          "id": 1,
+          "validTransfers": 304,
+          "observedMaskOrBits": 15
+        },
+        {
+          "id": 3,
+          "validTransfers": 301,
+          "observedMaskOrBits": 15
+        },
+        {
+          "id": 2,
+          "validTransfers": 304,
+          "observedMaskOrBits": 15
+        }
+      ]
+    },
+    {
+      "mode": "normal8",
+      "players": 2,
+      "passed": true,
+      "cores": [
+        {
+          "id": 0,
+          "validTransfers": 719,
+          "observedMaskOrBits": 8
+        },
+        {
+          "id": 1,
+          "validTransfers": 305,
+          "observedMaskOrBits": 8
+        }
+      ]
+    },
+    {
+      "mode": "normal32",
+      "players": 2,
+      "passed": true,
+      "cores": [
+        {
+          "id": 0,
+          "validTransfers": 720,
+          "observedMaskOrBits": 32
+        },
+        {
+          "id": 1,
+          "validTransfers": 304,
+          "observedMaskOrBits": 32
+        }
+      ]
+    },
+    {
+      "mode": "deferred-serial-consumption",
+      "players": 2,
+      "passed": true,
+      "cores": [
+        {
+          "id": 0,
+          "validTransfers": 383,
+          "observedMaskOrBits": 3,
+          "sequenceErrors": 0
+        },
+        {
+          "id": 1,
+          "validTransfers": 382,
+          "observedMaskOrBits": 3,
+          "sequenceErrors": 0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Commercial four-player games untested",
+    "Missing-peer words during join/leave are permitted by the ordinary diagnostic",
+    "No physical two-PC validation"
+  ]
+}

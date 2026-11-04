@@ -1,0 +1,7 @@
+{
+  "version": "2.32.10",
+  "url": "https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-devel-2.32.10-VC.zip",
+  "archiveSha256": "af347939395a58b365846aaea27391e69f9ec9d4dd650d6ac40802159b418a6e",
+  "dllSha256": "b37740a72a7a9706216df9f0134894bb7a850b356fd149398c67d874cbcfacb4",
+  "scope": "Qt controller input only. SDL audio/frontend disabled."
+}

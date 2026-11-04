@@ -1,0 +1,226 @@
+{
+  "date": "2026-10-31",
+  "diagnosticOnly": true,
+  "reportedTwoPcFailureFixed": false,
+  "userReportedSameLanDiscoveryWorking": true,
+  "userReportedTradeFailure": true,
+  "physicalComputersTestedByAgent": 1,
+  "sourceFilesChanged": [
+    "src/platform/qt/OnlineWireless.cpp",
+    "src/platform/qt/OnlineWireless.h",
+    "src/platform/qt/RfuGameTest.cpp"
+  ],
+  "sourceFilesUnchanged": 2054,
+  "localCableUnchanged": true,
+  "sharedRfuCoreUnchanged": true,
+  "gbGbcCoresUnchanged": true,
+  "audioUnchanged": true,
+  "onlineTransferSemanticsUnchanged": true,
+  "binarySha256": "1a6c1f59ca391e41bd0126f445ab65fe3a3aff3d73920ecbca43bdca06163c8f",
+  "coreChecksPassed": 20333,
+  "savedTrade": {
+    "separateNativeProcesses": true,
+    "normalAudio": true,
+    "delayPerDirectionMs": 2,
+    "guestExtraStallPerFrameMs": 10,
+    "stallStartsAtFrame": 8000,
+    "proof": {
+      "FireRed": {
+        "before": {
+          "saveCounter": 254,
+          "species": [
+            290,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        "after": {
+          "saveCounter": 256,
+          "species": [
+            18,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      },
+      "LeafGreen": {
+        "before": {
+          "saveCounter": 652,
+          "species": [
+            95,
+            26,
+            18,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        "after": {
+          "saveCounter": 654,
+          "species": [
+            95,
+            26,
+            290,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "higherLatencyTest": {
+    "delayPerDirectionMs": 10,
+    "reachedExchangeAnimation": true,
+    "fullSavedTradeVerified": false,
+    "reason": "Private wrapper reached its time limit"
+  },
+  "authenticationChanged": false,
+  "payloadsLogged": false,
+  "savedTradeWithoutPeriodicCoreSnapshots": {
+    "separateNativeProcesses": true,
+    "normalAudio": true,
+    "delayPerDirectionMs": 2,
+    "periodicCoreSnapshots": false,
+    "proof": {
+      "FireRed": {
+        "before": {
+          "saveCounter": 254,
+          "species": [
+            290,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        "after": {
+          "saveCounter": 256,
+          "species": [
+            18,
+            392,
+            332
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      },
+      "LeafGreen": {
+        "before": {
+          "saveCounter": 652,
+          "species": [
+            95,
+            26,
+            18,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        },
+        "after": {
+          "saveCounter": 654,
+          "species": [
+            95,
+            26,
+            290,
+            3,
+            38,
+            67
+          ],
+          "sectorChecksumValid": true,
+          "allPartyChecksumsValid": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "frontendSelfTests": {
+    "loading": {
+      "cancelQueuedSharedLoad": true,
+      "independentPrimaryReload": true,
+      "independentSecondary": true,
+      "passed": true,
+      "returnToShared": true,
+      "sharedReload": true,
+      "sharedStartup": true
+    },
+    "self": {
+      "error0": 0,
+      "error1": 0,
+      "menu": true,
+      "packets0": 215,
+      "packets1": 215,
+      "passed": true,
+      "stage0": 3,
+      "stage1": 3
+    },
+    "device": {
+      "adapterAvailableInShortcutsModel": true,
+      "adapterToggleAvailableOnline": true,
+      "cableExchangeResumesWithoutReset": true,
+      "cableMultiplayerExchange": true,
+      "cableTimingBarriersRunWithoutDebuggers": true,
+      "directHostDialog": true,
+      "hostIpCopy": true,
+      "hostIpDisplayed": true,
+      "hostIpRefreshPreservesSelection": true,
+      "hostWorksWithGameAlreadyLoaded": true,
+      "hotPlugPreservesCableGame": true,
+      "hotUnplugLeavesRoomAndRestoresCable": true,
+      "hotUnplugPreservesCoreRamSave": true,
+      "hotkeySaved": true,
+      "irq0": 128,
+      "leavingOnlineCablePreservesLocalCableGame": true,
+      "multi0": 0,
+      "onlineCableActivatesFromHostDialog": true,
+      "onlineStatus": "Offline",
+      "passed": true,
+      "programmableHotkeyInBothWindows": true,
+      "redundantMultiplayerItemsRemoved": true,
+      "sio0": 24655,
+      "stage": 9,
+      "status0_0": 3,
+      "status0_1": 330,
+      "status0_2": 2455,
+      "status0_3": 2125,
+      "wirelessExchange": true
+    },
+    "audio": {
+      "cases": [
+        {
+          "device": "wireless",
+          "frames": 241,
+          "onlineAtCompletion": true,
+          "pauseMilliseconds": 800,
+          "passed": true,
+          "audioSilenceReads": 47,
+          "audioRecoveries": 0,
+          "forcedPauses": 3
+        },
+        {
+          "device": "cable",
+          "frames": 242,
+          "onlineAtCompletion": true,
+          "pauseMilliseconds": 800,
+          "passed": true,
+          "audioSilenceReads": 45,
+          "audioRecoveries": 0,
+          "forcedPauses": 3
+        }
+      ],
+      "passed": true,
+      "scope": "Original diagnostic ROMs, normal audio synchronization, built-in online rooms, repeated CPU stalls"
+    }
+  }
+}

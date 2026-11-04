@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/mgba-emu/mgba",
+  "commit": "52de910807c0178d6cfb088aa350952569e8f08f",
+  "retrieved": "2026-10-31",
+  "files": {
+    "AudioDevice.cpp": "8fea50954eeee817aa2db638424ee96a2f8f1f6bd80401b8a0e4b109fb73a229",
+    "AudioDevice.h": "a279548df979730e4846973ef7ee858cd9dd0a66c33f288a2a7a72b23474237b",
+    "AudioProcessorQt.cpp": "5fc79e2166e4c26a0b3a4888db0f523019faf35cf8f30241aadbafcaa60437c4",
+    "AudioProcessorQt.h": "536d7ff410c1aa88ea74d55e0b97b01a6def6d916e7c0924574b6441e7251d81"
+  }
+}
