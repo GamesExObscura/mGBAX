@@ -61,7 +61,7 @@ Windows, Visual Studio C++ build tools and Qt 6 (MSVC 64-bit): run `build-mGBAX.
 
 ## License and credits
 
-Licensed under MPL-2.0, as mGBA. Thanks to Jeffrey Pfau (endrift) and the mGBA contributors for the emulator this is built on. mGBAX is not affiliated with the mGBA project.
+Licensed under MPL-2.0, as mGBA. Thanks to Jeffrey Pfau (endrift) and the mGBA contributors for the emulator this is built on. mGBAX is not affiliated with the mGBA project. The people who have contributed to mGBA are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ---
 
